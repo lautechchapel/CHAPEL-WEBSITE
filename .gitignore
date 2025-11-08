@@ -1,0 +1,40 @@
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+
+# Other
+.sass-cache/
+/.cache/
+
+# Sensitive files (add as needed)
+# secret-keys.txt
+
+# Large media files (host separately or use Git LFS)
+public_html/audio/
+public_html/assets/img/Gallery/
+*.download

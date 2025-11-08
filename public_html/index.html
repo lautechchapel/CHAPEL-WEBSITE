@@ -1,0 +1,605 @@
+ <!doctype html>
+<!-- Refactored LAUTECH CHAPEL Homepage
+     - Bootstrap 5 (CDN)
+     - Color scheme: primary #3297bf with soft ivory and gold accents
+     - Fonts: Playfair Display (headings), Inter (body)
+     - Simple CSS animations for hero and subtle fades
+     - Semantic structure and improved accessibility
+     - All original content preserved (texts, links, images). Update assets paths as needed.
+-->
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="author" content="LAUTECH CHAPEL">
+  <meta name="copyright" content="LAUTECH CHAPEL MEDIA">
+
+  <title>LAUTECH CHAPEL</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+
+  <!-- Preload fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Optional icon font (kept for existing icons) -->
+  <link rel="stylesheet" href="assets/css/maicons.css">
+
+  <!-- Theme tweaks -->
+  <style>
+    :root{
+      --primary:#3297bf; /* user selected */
+      --accent:#d4af37; /* gentle gold */
+      --ivory:#f9f9f9;
+      --text:#2c3e50;
+      --muted:#6b7280;
+      --hero-overlay: rgba(10,20,30,0.45);
+    }
+
+    html,body{height:100%;font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:var(--text);}
+
+    /* Headings */
+    h1,h2,h3,h4,h5{font-family: 'Playfair Display', serif;color:var(--text)}
+
+    /* Topbar */
+    .topbar{background:linear-gradient(90deg, rgba(255,255,255,0.98), rgba(250,250,252,0.98));font-size:0.95rem}
+    .site-info a{color:var(--primary);text-decoration:none}
+
+    /* Navbar */
+    .navbar-brand{font-weight:700}
+    .navbar{background:transparent}
+    .nav-link{color:var(--text) !important}
+    .nav-link.active{color:var(--primary) !important;font-weight:600}
+
+    /* Hero */
+    .page-hero{position:relative;background-size:cover;background-position:center;min-height:56vh;display:flex;align-items:center}
+    .page-hero::before{content:'';position:absolute;inset:0;background:var(--hero-overlay)}
+    .hero-section{position:relative;z-index:2}
+    .hero-section .display-4{color:#fff;margin-bottom:0.75rem}
+    .hero-section .subhead{color:rgba(255,255,255,0.9);font-weight:600}
+
+    /* Buttons */
+    .btn-primary{background:var(--primary);border:0}
+    .btn-primary:hover{background:darken(var(--primary), 5%)}
+
+    /* Cards & accents */
+    .card-service{display:flex;align-items:center;gap:1rem;padding:1rem;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(50,55,65,0.06)}
+    .circle-shape{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+    /* Doctors/Elders cards */
+    .card-doctor{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(20,30,50,0.06)}
+    .card-doctor .header{position:relative}
+    .card-doctor img{width:100%;height:200px;object-fit:cover}
+
+    /* Blog-like cards */
+    .card-blog{background:#fff;border-radius:10px;overflow:hidden}
+    .card-blog .post-thumb img{height:170px;object-fit:cover}
+
+    /* Footer */
+    .page-footer{background:#f2f6f9;padding:48px 0}
+
+    /* Gallery */
+    .img-fluid{border-radius:8px}
+
+    /* Form */
+    .main-form .form-control{border-radius:8px}
+
+    /* Simple fade-in animations */
+    .fade-in{animation:fadeUp 1s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+    /* Subtle hero heading animation */
+    .hero-animate{animation:heroFade 1.6s ease both}
+    @keyframes heroFade{0%{opacity:0;transform:translateY(10px)}60%{opacity:1;transform:none}100%{opacity:1}}
+
+    /* Responsive tweaks */
+    @media(min-width:1200px){.page-hero{min-height:64vh}}
+  </style>
+</head>
+
+<body>
+  <!-- Back to top button (kept for feature parity) -->
+  <div class="back-to-top" aria-hidden="true"></div>
+
+  <header>
+    <div class="topbar py-2">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-md-8 text-md-start text-center">
+            <div class="site-info small">
+              <a href="#" class="me-2"><span class="mai-call" style="color: var(--primary)"></span> 0810 023 1223 , 0806 9916 400</a>
+              <span class="mx-2 text-muted">|</span>
+              <a href="#"><span class="mai-mail" style="color: var(--primary)"></span> lautechchapel@gmail.com</a>
+            </div>
+          </div>
+          <div class="col-md-4 text-md-end text-center mt-2 mt-md-0">
+            <div class="social-mini-button">
+              <a href="https://web.facebook.com/lautechapel/?_rdc=1&_rdr" target="_blank" rel="noopener"><span class="mai-logo-facebook-f"></span></a>
+              <a href="https://www.instagram.com/lautech_chapel/" target="_blank" rel="noopener" class="ms-2"><span class="mai-logo-instagram"></span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="./index.html"><span style="color: var(--primary)">LAUTECH</span>-CHAPEL</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupport" aria-controls="navbarSupport" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupport">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="index.html" style="color: var(--primary)">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="./ministers.html">Ministers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about-us.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link" href="giving.html">Giving</a></li>
+            <li class="nav-item"><a class="nav-link" href="weekly-program.html">Weekly Programmes</a></li>
+            <li class="nav-item"><a class="nav-link" href="monthly-program.html">Monthly Programmes</a></li>
+            <li class="nav-item"><a class="nav-link" href="./video-messages.html">Sermons</a></li>
+            <li class="nav-item"><a class="nav-link" href="./contact-us.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="page-hero bg-image" style="background-image: url('assets/img/bg_image_1.png');">
+    <div class="hero-section text-center container hero-animate py-5">
+      <span class="subhead">Season of</span>
+      <h1 class="display-4 text-white">Dimensional Expansion</h1>
+      <p class="lead text-white">...Building Lives to Impart the nations...</p>
+      <a href="./about-us.html" class="btn btn-primary btn-lg mt-3">About Us</a>
+    </div>
+  </section>
+
+  <main>
+    <!-- Services -->
+    <section class="page-section bg-light py-5">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <a href="audio-messages.html" class="text-decoration-none">
+              <div class="card-service fade-in">
+                <div class="circle-shape bg-secondary text-white" style="background:var(--primary);">
+                  <span class="mai-chatbubbles-outline"></span>
+                </div>
+                <div>
+                  <p class="mb-0" style="color:#576574"><strong>Audio</strong> Messages</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="./video-messages.html" class="text-decoration-none">
+              <div class="card-service fade-in">
+                <div class="circle-shape" style="background: #6c8fc0;color:#fff">
+                  <span class="mai-shield-checkmark"></span>
+                </div>
+                <div>
+                  <p class="mb-0" style="color:#576574"><strong>Video</strong> Messages</p>
+                </div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="./giving.html" class="text-decoration-none">
+              <div class="card-service fade-in">
+                <div class="circle-shape" style="background:var(--accent);color:#fff">
+                  <span class="mai-basket"></span>
+                </div>
+                <div>
+                  <p class="mb-0" style="color:#576574"><strong>Giving</strong></p>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Mission / Vision -->
+    <section class="page-section py-5">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4">
+            <h4 class="text-center">ABOUT<br>LAUTECH CHAPEL</h4>
+            <p class="text-muted">LAUTECH Chapel exists to REACH people for Christ, to CONNECT them with other Christians, to help them GROW in their Christian faith and Challenge the growing to DISCOVER their ministry and HONOUR God with their lives.</p>
+            <a href="./about-us.html" class="btn btn-outline-primary">Read More</a>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="text-center">VISION</h4>
+            <p class="text-muted">LAUTECH Chapel exists to REACH people for Christ, to CONNECT them with other Christians, to help them GROW in their Christian faith and Challenge the growing to DISCOVER their ministry and HONOUR God with their lives.</p>
+          </div>
+
+          <div class="col-lg-4">
+            <h4 class="text-center">MISSION</h4>
+            <ul class="text-muted">
+              <li>To preach Undiluted gospel of our Lord Jesus Christ (Mark 16:15)</li>
+              <li>To teach everyone about the ways of holiness and righteousness (Matt. 28:20)</li>
+              <li>To Disciple each person a candidate of Heaven (Phil. 3:10-11)</li>
+              <li>To raise leaders after the manner of Christ Jesus (II Timothy 2:2)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Welcome / History -->
+    <section class="page-section bg-light py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h2>Welcome to Lautech Interdenominational Chapel</h2>
+            <p class="text-muted">The history of Christianity in Ladoke Akintola University of Technology (LAUTECH) is closely related to the history of LAUTECH which was established on 23 April, 1990 by the Oyo State Government of Nigeria. The University was originally named Oyo State University of Technology, Ogbomoso With the creation of Osun State out of Oyo State in 1991, the name of the University was changed to Ladoke Akintola University of Technology, Ogbomoso.</p>
+            <a href="HISTORY.HTML" class="btn btn-primary">Read More</a>
+          </div>
+          <div class="col-lg-6 text-center">
+            <img src="./assets/img/bg_image_1.png" alt="LAUTECH Chapel" class="img-fluid rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Elders -->
+    <section class="page-section py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">MEET OUR ELDERS</h2>
+        <div class="row g-4 justify-content-center">
+
+          <!-- Cards preserved with original texts and images -->
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/bg-doctor.jpg" alt="Rev'd David Olawuyi"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Rev'd David Olawuyi</p>
+                <span class="text-muted">Chaplain</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/adetunji.jpg" alt="Pastor M. O. Adetunji"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Pastor M. O. Adetunji</p>
+                <span class="text-muted">Pastor</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/adeyemi.jpg" alt="Dr. Adeyemi Adeolu"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Dr. Adeyemi Adeolu</p>
+                <span class="text-muted">Music Director</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/adejuyitan.jpg" alt="Dr. J. A. Adejuyitan"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Dr. J. A. Adejuyitan</p>
+                <span class="text-muted">Elder</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/adeyemii.jpg" alt="Dr. Mrs Adeyemi"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Dr. Mrs Adeyemi</p>
+                <span class="text-muted">Welfare Director</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/adekunle.jpg" alt="Prof. Adekunle"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Prof. Adekunle</p>
+                <span class="text-muted">Student Matron</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/aguda.jpg" alt="Mr Opeyemi Aguda"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Mr Opeyemi Aguda</p>
+                <span class="text-muted">Sunday School Director</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card-doctor">
+              <div class="header"><img src="./assets/img/chima.jpg" alt="Mr Chima"></div>
+              <div class="body p-3 text-center">
+                <p class="h5 mb-0">Mr Chima</p>
+                <span class="text-muted">&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="./chapel-elders.html" class="btn btn-outline-primary">See More</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weekly programmes (preserved content) -->
+    <section class="page-section bg-light py-5">
+      <div class="container">
+        <h3 class="text-center mb-4">WORSHIP SCHEDULED</h3>
+        <h5 class="text-center text-muted mb-4">Weekly programmes</h5>
+
+        <div class="row g-4">
+
+          <!-- Monday -->
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Monday</a></div>
+                <a href="/discipleship.html" class="post-thumb d-block"><img class="w-100" src="./assets/img/weekly programmes/intercessory.jpg" alt="Intercessory Prayer Meeting"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title mb-1"><a href="#" class="text-decoration-none">Intercessory Prayer Meeting</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red"> 9:00am - 10:00am</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tuesday Faith Clinic -->
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Tuesday</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/Programs of the week/FAITH CLINIC.jpg" alt="Faith Clinic"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title mb-1"><a href="#" class="text-decoration-none">Faith Clinic</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red"> 11:00am - 1:00pm</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Thursday Faith Clinic -->
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Thursday</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/Programs of the week/FAITH CLINIC.jpg" alt="Faith Clinic"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title mb-1"><a href="#" class="text-decoration-none">Faith Clinic</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red"> 11:00am - 1:00pm</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Discipleship Class -->
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Tuesday</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/weekly programmes/discopleship.jpg" alt="Discipleship Class"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title mb-1"><a href="#" class="text-decoration-none">Discipleship Class</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red"> 5:00pm - 7:00pm</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-4"><a href="./weekly-program.html" class="btn btn-primary">See More</a></div>
+      </div>
+    </section>
+
+    <!-- Monthly programmes (preserved) -->
+    <section class="page-section py-5">
+      <div class="container">
+        <h3 class="text-center mb-4">Monthly Programmes</h3>
+        <div class="row g-4">
+
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Every 1st Sunday of the month</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/Monthly programmes/breakthrough.jpg" alt="Breakthrough"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title"><a href="#" class="text-decoration-none">Breakthrough Service</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red">7:30am - 10:00am</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Every 2nd Friday of the Month</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/Monthly programmes/vigil.jpg" alt="Vigil"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title"><a href="#" class="text-decoration-none">Monthly Vigil</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red">10:00pm - 4:00am</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Every 3rd Sunday of the Month</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/Monthly programmes/impartation.jpg" alt="Impartation"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title"><a href="#" class="text-decoration-none">Impartation service</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red">7:30am - 10:00am</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-3">
+            <div class="card-blog">
+              <div class="header">
+                <div class="post-category"><a href="#">Every last Sunday of the month</a></div>
+                <a href="#" class="post-thumb d-block"><img class="w-100" src="./assets/img/Monthly programmes/breakthrough.jpg" alt="LJCM"></a>
+              </div>
+              <div class="body p-3">
+                <h5 class="post-title"><a href="#" class="text-decoration-none">LJCM sunday service</a></h5>
+                <div class="site-info small text-muted"><span class="mai-time" style="color:red">2:00pm - 3:30pm</span></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-4">GALLERY</h2>
+        <div class="row g-3">
+          <div class="col-sm-6 col-md-4"><img src="./assets/img/Gallery/DSCN0402.JPG" class="img-fluid" alt="gallery 1"></div>
+          <div class="col-sm-6 col-md-4"><img src="./assets/img/Gallery/DSCN0403.JPG" class="img-fluid" alt="gallery 2"></div>
+          <div class="col-sm-6 col-md-4"><img src="./assets/img/Gallery/DSCN0404.JPG" class="img-fluid" alt="gallery 3"></div>
+          <div class="col-sm-6 col-md-4"><img src="./assets/img/Gallery/DSCN0405.JPG" class="img-fluid" alt="gallery 4"></div>
+          <div class="col-sm-6 col-md-4"><img src="./assets/img/Gallery/DSCN0406.JPG" class="img-fluid" alt="gallery 5"></div>
+          <div class="col-sm-6 col-md-4"><img src="./assets/img/Gallery/DSCN0407.JPG" class="img-fluid" alt="gallery 6"></div>
+        </div>
+        <div class="text-center mt-4"><a href="./gallery.html" class="btn btn-primary">View More</a></div>
+      </div>
+    </section>
+
+    <!-- Appointment form -->
+    <section class="page-section py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Make an Appointment</h2>
+        <form class="main-form" action="#" method="post" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6"><label class="visually-hidden" for="name">Full name</label><input id="name" name="name" type="text" class="form-control" placeholder="Full name" required></div>
+            <div class="col-md-6"><label class="visually-hidden" for="email">Email address</label><input id="email" name="email" type="email" class="form-control" placeholder="Email address.." required></div>
+            <div class="col-md-6"><label class="visually-hidden" for="date">Date</label><input id="date" name="date" type="date" class="form-control" required></div>
+            <div class="col-md-6"><label class="visually-hidden" for="phone">Number</label><input id="phone" name="phone" type="tel" class="form-control" placeholder="Number.." required></div>
+            <div class="col-12"><label class="visually-hidden" for="message">Message</label><textarea id="message" name="message" class="form-control" rows="5" placeholder="Enter message.."></textarea></div>
+          </div>
+          <div class="text-center mt-4"><button type="submit" class="btn btn-primary">Submit Request</button></div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-6 col-lg-3 py-3">
+          <h5>LAUTECH CHAPEL</h5>
+          <ul class="list-unstyled footer-menu">
+            <li><a href="./about-us.html" class="text-decoration-none">About Lautech Chapel</a></li>
+            <li><a href="./unit-in-chapel.html" class="text-decoration-none">Unit in the Chapel</a></li>
+            <li><a href="./giving.html" class="text-decoration-none">Giving</a></li>
+            <li><a href="./contact-us.html" class="text-decoration-none">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 py-3">
+          <a href="./weekly-program.html"><h5>Monthly Program</h5></a>
+          <ul class="list-unstyled footer-menu text-muted">
+            <li>Breakthrough service</li>
+            <li>Monthly Vigil Service</li>
+            <li>Impartation Service</li>
+            <li>Student Prayer Meeting</li>
+            <li>Watchman Prayer Meeting</li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 py-3">
+          <a href="./weekly-program.html"><h5>Weekly Program</h5></a>
+          <ul class="list-unstyled footer-menu text-muted">
+            <li>Sunday Service</li>
+            <li>Monday Service</li>
+            <li>Tuesday Service</li>
+            <li>Wednesday Service</li>
+            <li>Thursday Service</li>
+            <li>Friday Service</li>
+            <li>Saturday Service</li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-3 py-3">
+          <h5>Contact</h5>
+          <p class="footer-link mt-2">Ladoke Akintola University of Technology, Ogbomoso</p>
+          <a href="#" class="footer-link d-block">0810 023 1223 , 0806 9916 400</a>
+          <a href="#" class="footer-link d-block">lautechapel@gmail.com</a>
+
+          <h5 class="mt-3">Social Media</h5>
+          <div class="footer-sosmed mt-3">
+            <a href="https://web.facebook.com/lautechapel/?_rdc=1&_rdr" target="_blank" rel="noopener"><span class="mai-logo-facebook-f"></span></a>
+            <a href="https://www.instagram.com/lautech_chapel/" target="_blank" rel="noopener" class="ms-2"><span class="mai-logo-instagram"></span></a>
+          </div>
+        </div>
+      </div>
+
+      <hr>
+      <p id="copyright" class="small">Copyright &copy; 2023 <a href="#" class="text-reset">LAUTECH CHAPEL MEDIA</a>. All right reserved</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+  <!-- Keep original JS placeholders in case theme.js, wow.js, owl carousel are used elsewhere -->
+  <script src="assets/js/jquery-3.5.1.min.js" defer></script>
+  <script src="assets/vendor/owl-carousel/js/owl.carousel.min.js" defer></script>
+  <script src="assets/vendor/wow/wow.min.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+
+  <!-- Init small behaviors -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      // simple back-to-top
+      const btt = document.querySelector('.back-to-top');
+      window.addEventListener('scroll', () => {
+        if(window.scrollY > 400) btt.classList.add('show'); else btt.classList.remove('show');
+      });
+
+      // keep existing wow initialiser if wow is included in theme.js
+      if(typeof WOW !== 'undefined') new WOW().init();
+
+      // graceful form submit placeholder: prevent default and show simple message
+      document.querySelector('.main-form')?.addEventListener('submit', function(e){
+        e.preventDefault();
+        alert('Thank you — your request has been received. (This demo prevents real submission.)');
+      });
+    });
+  </script>
+
+  <style>
+    /* Back-to-top styling */
+    .back-to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;background:var(--primary);border-radius:50%;display:none;align-items:center;justify-content:center;color:#fff;z-index:999}
+    .back-to-top.show{display:flex}
+  </style>
+</body>
+
+</html>
